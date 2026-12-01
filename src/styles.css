@@ -743,7 +743,8 @@ strong {
 .slide[aria-hidden] {
   cursor: pointer;
 }
-.carousel.instant .slide {
+.carousel.instant .slide,
+.slide.snap {
   transition: none;
 }
 .slide-text {

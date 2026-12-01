@@ -6,7 +6,7 @@ import { peekProjectSlug, takeProjectSlug } from '../project-return'
 import { Heading } from '../ui'
 
 export default function Projects() {
-  const { desktop, focusProps, focusedId, keys } = useFocus()
+  const { desktop, focusProps, focusedId, keys, mode } = useFocus()
   const items = projects.items
   const n = items.length
   // Coming back from a detail page lands on that project's slide.
@@ -19,6 +19,15 @@ export default function Projects() {
   const [index, setIndex] = useState(() => Math.max(0, wanted()))
   const [instant, setInstant] = useState(false)
   const active = useRef<HTMLDivElement>(null)
+  // Used so a card that flips sides in the loop can snap instead of sliding over the centre.
+  const prevIndex = useRef(index)
+  const indexRef = useRef(index)
+
+  const slot = (i: number, at: number) => {
+    let offset = (((i - at) % n) + n) % n
+    if (offset > n / 2) offset -= n
+    return offset
+  }
 
   const go = (to: number) => {
     const next = ((to % n) + n) % n
@@ -28,6 +37,13 @@ export default function Projects() {
     setInstant(step > 1 && step < n - 1)
     setIndex(next)
   }
+  const goRef = useRef(go)
+  goRef.current = go
+
+  useEffect(() => {
+    prevIndex.current = index
+    indexRef.current = index
+  }, [index])
 
   // While the slide has the focus, ←/→ change the slide instead of moving focus.
   useEffect(() => {
@@ -40,6 +56,23 @@ export default function Projects() {
       keys.current = null
     }
   })
+
+  // Pointer mode: wheel / trackpad steps the carousel. Controller mode keeps arrows only.
+  useEffect(() => {
+    if (!desktop || mode !== 'pointer') return
+    let coolUntil = 0
+    const onWheel = (e: WheelEvent) => {
+      const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY
+      if (Math.abs(delta) < 8) return
+      e.preventDefault()
+      const now = performance.now()
+      if (now < coolUntil) return
+      coolUntil = now + 600
+      goRef.current(indexRef.current + (delta > 0 ? 1 : -1))
+    }
+    window.addEventListener('wheel', onWheel, { passive: false })
+    return () => window.removeEventListener('wheel', onWheel)
+  }, [desktop, mode])
 
   useEffect(() => {
     const i = wanted()
@@ -77,15 +110,17 @@ export default function Projects() {
           so the loop needs no cloned cards and the focus ring never has to move. */}
       <div className={`carousel${instant ? ' instant' : ''}`}>
         {items.map((p, i) => {
-          let offset = (((i - index) % n) + n) % n
-          if (offset > n / 2) offset -= n
+          const offset = slot(i, index)
+          // With an even count, the far card flips sides on every step; snap so it never
+          // stays visible while crossing the active slide.
+          const jump = Math.abs(offset - slot(i, prevIndex.current)) > 1
           const on = i === index
           // Below 1280px the cards are a plain stacked list, so every card is live.
           const live = on || !desktop
           return (
             <div
               key={p.name}
-              className={`slide${Math.abs(offset) <= 1 ? ' near' : ''}`}
+              className={`slide${Math.abs(offset) <= 1 ? ' near' : ''}${jump ? ' snap' : ''}`}
               style={{ '--offset': offset } as CSSProperties}
               // Clicking a neighbour brings it to the centre. Only "Read more" opens the link.
               {...(!live && { 'aria-hidden': true, onClick: () => go(i) })}

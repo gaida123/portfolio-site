@@ -532,7 +532,7 @@ export const community = {
       dates: 'Oct 2026 — Now',
       blurb:
         "Backend for **Sauder's first trading competition**: moved team scoring to PostgreSQL and closed a leak of unreleased market news.",
-      photo: '/assets/community-trading.avif',
+      photo: '/assets/community-trading.webp',
     },
     {
       name: 'UBC Science Undergraduate Society',
