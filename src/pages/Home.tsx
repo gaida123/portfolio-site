@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { home, site } from '../content'
 import { useFocus } from '../focus-context'
+import { Title } from '../ui'
 
 const lines = (text: string[]) => text.map((line, i) => [i > 0 && <br key={i} />, line])
 
@@ -14,7 +15,9 @@ export default function Home() {
       </div>
       <div className="frame home">
         <h1 className="sr-only">{site.name}</h1>
-        <h2 className="home-explore">{home.explore}</h2>
+        <Title as="h2" icon="compass" className="home-explore">
+          {home.explore}
+        </Title>
 
         <div className="home-row">
           <Link to="/about" className="card hero" {...focusProps('/about')}>
@@ -29,18 +32,16 @@ export default function Home() {
             <span className="capsule-title">{lines(home.projects)}</span>
           </Link>
 
-          <Link to="/community" className="card capsule capsule-community" {...focusProps('/community')}>
+          {/* Work and Leadership share one wide card; it opens the combined Experience page */}
+          <Link to="/experience" className="card capsule capsule-experience capsule-wide" {...focusProps('/experience')}>
             <img className="capsule-cover" src="/assets/home-community.png" alt="" />
-            <span className="capsule-title">{lines(home.community)}</span>
-          </Link>
-
-          <Link to="/work" className="card capsule capsule-work" {...focusProps('/work')}>
-            <img className="capsule-cover" src="/assets/home-work.webp" alt="" />
-            <span className="capsule-title">{lines(home.work)}</span>
+            <span className="capsule-title">{lines(home.experience)}</span>
           </Link>
         </div>
 
-        <h2 className="home-explore">{home.readingLabel}</h2>
+        <Title as="h2" icon="book" className="home-explore">
+          {home.readingLabel}
+        </Title>
         <ul className="rail">
           {home.reading.map((r) => (
             <li key={r.href}>
@@ -51,8 +52,8 @@ export default function Home() {
                 rel="noreferrer"
                 {...focusProps(r.href)}
               >
-                <span className="rail-source">{r.source}</span>
                 <span className="reading-title">{r.title}</span>
+                <span className="rail-source">{r.source}</span>
               </a>
             </li>
           ))}

@@ -20,25 +20,10 @@ export const site = {
 export const nav = [
   { path: '/', label: 'Home' },
   { path: '/about', label: 'About' },
-  { path: '/work', label: 'Work' },
   { path: '/projects', label: 'Projects' },
-  { path: '/community', label: 'Community' },
+  { path: '/experience', label: 'Experience' },
 ]
 
-export type CtaTone = 'projects' | 'work' | 'community' | 'about'
-export type PageCta = { to: string; label: string; tone: CtaTone }
-
-const CTA_PROJECTS: PageCta = { to: '/projects', label: 'See my projects', tone: 'projects' }
-const CTA_WORK: PageCta = { to: '/work', label: 'View my experience', tone: 'work' }
-const CTA_COMMUNITY: PageCta = { to: '/community', label: 'Explore community', tone: 'community' }
-const CTA_ABOUT: PageCta = { to: '/about', label: 'Get to know me', tone: 'about' }
-
-/** Order: projects, work, community — but replace the current page's slot with About. */
-export function pageCtas(current: 'about' | 'projects' | 'work' | 'community'): PageCta[] {
-  const row = [CTA_PROJECTS, CTA_WORK, CTA_COMMUNITY] as PageCta[]
-  if (current === 'about') return row
-  return row.map((c) => (c.tone === current ? CTA_ABOUT : c))
-}
 
 export const prompts = {
   menu: 'Menu',
@@ -65,10 +50,9 @@ export const search = {
   // Extra words that should find an entry (key = the entry's title).
   aliases: {
     Home: 'explore reading start',
-    About: 'bio skills tech stack languages contact resume',
-    Work: 'experience jobs career',
+    About: 'bio languages contact resume',
     Projects: 'hackathons portfolio builds',
-    Community: 'clubs teams involvement',
+    Experience: 'work jobs career leadership community clubs teams involvement',
     'Gado-Gado Indonesian Student Association of UBC': 'GISAU',
     'UBC Science Undergraduate Society': 'SUS Hack The Coast',
   } as Record<string, string>,
@@ -76,7 +60,7 @@ export const search = {
     page: 'Page',
     project: 'Project',
     work: 'Work',
-    community: 'Community',
+    community: 'Leadership',
     skill: 'Skill',
     link: 'Link',
     reading: 'Reading',
@@ -92,9 +76,8 @@ export type Reading = {
 export const home = {
   explore: 'Explore',
   hero: { title: ['GET TO', 'KNOW ME!'] },
-  work: ['WORK', 'EXPERIENCE'],
   projects: ['PROJECTS'],
-  community: ['COMMUNITY'],
+  experience: ['EXPERIENCE'],
   readingLabel: 'Now reading',
   // Text-only cards. To update: swap source, title, href.
   reading: [
@@ -130,29 +113,52 @@ export const home = {
 
 export const about = {
   label: 'About',
-  subtitle: 'A developer who builds web platforms, e-commerce systems and tools that real people use.',
   name: site.name,
   photoAlt: `Portrait of ${site.name}`,
-  facts: [
-    { label: 'Now', value: 'Computer Science @ UBC' },
-    { label: 'Based', value: 'Vancouver, BC' },
-    { label: 'Languages', value: 'Java, Python, TypeScript, JavaScript, PHP, SQL, HTML/CSS, R' },
+  // Every claim is from resume.md. The first paragraph is the bright intro line.
+  bio: [
+    "Hi, I'm Gaida, a second-year Computer Science student at UBC, originally from Bali and now based in Vancouver.",
+    'I started out building websites for businesses back home: a wholesale platform for a garment company and an online store for an electronics shop, both taking real orders. That taught me the unglamorous parts matter most, like a checkout that never oversells and a deploy that takes 30 seconds instead of 5 minutes.',
+    "Now I'm a quant developer at **UBC Trading Group**, building a measurement probe at **UBC Launch Pad**, and leading web development for **GISAU**.",
+    'Lately I am exploring AI agents that do real work: research tools that cite every claim, and a co-pilot that clicks through an app for you.',
   ],
-  elsewhereLabel: 'Elsewhere',
+  sayHi: 'Say hi on',
+  // The page links, as words in a sentence instead of buttons
+  lookAt: 'Or have a look at my',
+  pages: [
+    { to: '/projects', label: 'projects' },
+    { to: '/experience', label: 'experience and leadership' },
+  ],
   elsewhere: [
     { label: 'GitHub', href: site.github },
     { label: 'LinkedIn', href: site.linkedin },
-    { label: 'Instagram', href: 'https://instagram.com/gaida.amz' }, // from the Figma draft; not in resume.md
-    { label: 'Email', href: `mailto:${site.email}` },
+    { label: 'Email', href: `mailto:${site.email}` }, // last: the sentence reads "…, or by Email.
   ],
   stackLabel: 'Tech stack',
   stack: [
-    { group: 'Frontend', tools: [{ name: 'React' }, { name: 'React Native' }, { name: 'Next.js' }, { name: 'TypeScript' }] },
-    { group: 'Backend', tools: [{ name: 'Firebase' }, { name: 'Node.js' }, { name: 'Express' }, { name: 'PostgreSQL' }] },
-    { group: 'Tools & DevOps', tools: [{ name: 'Git & GitHub' }, { name: 'Docker' }] },
+    // Logos: Simple Icons (CC0), saved in public/assets/stack; black marks recoloured white for the dark page.
+    {
+      group: 'Frontend',
+      tools: [
+        { name: 'React', icon: 'react' },
+        { name: 'React Native', icon: 'react' },
+        { name: 'Next.js', icon: 'nextdotjs' },
+        { name: 'TypeScript', icon: 'typescript' },
+      ],
+    },
+    {
+      group: 'Backend',
+      tools: [
+        { name: 'Firebase', icon: 'firebase' },
+        { name: 'Node.js', icon: 'nodedotjs' },
+        { name: 'Express', icon: 'express' },
+        { name: 'PostgreSQL', icon: 'postgresql' },
+      ],
+    },
+    { group: 'Tools & DevOps', tools: [{ name: 'Git & GitHub', icon: 'github' }, { name: 'Docker', icon: 'docker' }] },
     // From the Figma draft; resume.md lists no design tools.
-    { group: 'Design & Workflow', tools: [{ name: 'Figma' }, { name: 'Notion' }] },
-  ] as { group: string; tools: { name: string }[] }[],
+    { group: 'Design & Workflow', tools: [{ name: 'Figma', icon: 'figma' }, { name: 'Notion', icon: 'notion' }] },
+  ] as { group: string; tools: { name: string; icon: string }[] }[],
 }
 
 export const work = {
@@ -515,7 +521,7 @@ export type Stop = {
 }
 
 export const community = {
-  label: 'Community',
+  label: 'Leadership',
   stops: [
     {
       name: 'UBC Launch Pad',
@@ -535,20 +541,20 @@ export const community = {
       photo: '/assets/community-trading.webp',
     },
     {
-      name: 'UBC Science Undergraduate Society',
-      role: 'Hackathon Committee, Engagement Subteam',
-      dates: 'Jun — Nov 2026',
-      blurb: 'Designed workshops and side events for **Hack The Coast**, a 150-person hackathon planned for Feb 2027.',
-      photo: '/assets/community-sus.png',
-      photoPosition: '62% center', // nudged 15% left from default 50%
-    },
-    {
       name: 'Gado-Gado Indonesian Student Association of UBC',
       role: 'Lead Web Developer',
       dates: 'Nov 2025 — Now',
       blurb:
         'Contributed to an **event registration platform for 300+ students**, with academic-year scoping in PostgreSQL and access locked down with **JWT + RLS**.',
       photo: '/assets/community-gisau.jpg',
+    },
+    {
+      name: 'UBC Science Undergraduate Society',
+      role: 'Hackathon Coordinator, Engagement Subteam',
+      dates: 'Jun — Nov 2026',
+      blurb: 'Designed workshops and side events for **Hack The Coast**, a 150-person hackathon planned for Feb 2027.',
+      photo: '/assets/community-sus.png',
+      photoPosition: '62% center', // nudged 15% left from default 50%
     },
   ] as Stop[],
 }

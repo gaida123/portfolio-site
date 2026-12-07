@@ -3,11 +3,10 @@ import { BrowserRouter, Navigate, NavLink, Route, Routes, useLocation } from 're
 import { nav, projects, prompts, search, site } from './content'
 import { FocusProvider, FocusRing, useFocus } from './focus-context'
 import About from './pages/About'
-import Community from './pages/Community'
+import Experience from './pages/Experience'
 import Home from './pages/Home'
 import ProjectDetail from './pages/ProjectDetail'
 import Projects from './pages/Projects'
-import Work from './pages/Work'
 import Search from './SearchPanel'
 
 export default function App() {
@@ -63,10 +62,12 @@ function Shell() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<About />} />
-            <Route path="/work" element={<Work />} />
             <Route path="/projects" element={<Projects />} />
             <Route path="/projects/:slug" element={<ProjectDetail />} />
-            <Route path="/community" element={<Community />} />
+            {/* Work and Leadership were merged into Experience; old links still land there */}
+            <Route path="/work" element={<Navigate to="/experience" replace />} />
+            <Route path="/community" element={<Navigate to="/experience" replace />} />
+            <Route path="/experience" element={<Experience />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </main>
@@ -160,7 +161,7 @@ function Header({ onSearch }: { onSearch: () => void }) {
 
 function PromptBar() {
   const { hasItems, focusedId, openMenu, open, back } = useFocus()
-  // "Open" only when the focused item is, or contains, a link or button (Community cards and image-less slides are not).
+  // "Open" only when the focused item is, or contains, a link or button (image-less slides are not).
   const focused = focusedId ? document.querySelector(`[data-focus-id="${CSS.escape(focusedId)}"]`) : null
   const canOpen = !!focused?.matches('a, button, :has(a, button)')
   const onSubPage = useLocation().pathname !== '/'

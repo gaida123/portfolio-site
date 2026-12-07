@@ -1,0 +1,143 @@
+/* ---------- Experience: Work and Leadership as two quiet columns ---------- */
+.xp {
+  display: flex;
+  flex-direction: column;
+}
+.xp-cols {
+  margin-top: auto; /* with .xp-stack's bottom auto: the whole block sits vertically centred */
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 96px;
+}
+.xp-col-label {
+  margin-bottom: 12px;
+  font: var(--type-title);
+  color: var(--text-secondary);
+}
+.xp-list {
+  display: grid;
+}
+
+/* Rows are library-list tiles: a dark panel that grows and glows when the controller lands on it */
+.xp-list {
+  gap: 8px;
+}
+.xp-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 14px 18px;
+  border: 0.75px solid var(--line-subtle); /* same outline as the tech stack chips */
+  border-radius: var(--radius-avatar);
+}
+.xp-name {
+  flex: 0 0 auto;
+  max-width: 55%; /* names keep their natural width; the meta takes the rest and wraps first */
+  font: var(--type-small); /* same size as the tech stack chips; weight 600 keeps names ahead of the meta */
+  font-weight: 600;
+  color: var(--text-primary);
+  text-wrap: balance;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+/* Org logo, or a fitting icon when there's no clear official logo; no tile, so each keeps its own shape */
+.xp-logo {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  font-size: 20px;
+  line-height: 1;
+}
+.xp-meta {
+  flex: 1 1 0;
+  min-width: 0;
+  font: var(--type-small);
+  color: var(--text-secondary);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.xp-dates {
+  white-space: nowrap; /* a date range never splits across lines */
+}
+
+/* Tech stack: one wrapping row of quiet chips, logo + name */
+.xp-stack {
+  margin-top: 56px;
+  margin-bottom: auto;
+}
+.xp-groups {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px 96px; /* same column gap as Work / Leadership */
+}
+.xp-group-label {
+  margin-bottom: 8px;
+  font: var(--type-caption);
+  color: var(--text-secondary);
+}
+.xp-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.xp-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 0.75px solid var(--line-subtle);
+  border-radius: var(--radius-avatar);
+  font: var(--type-small);
+  color: var(--text-primary);
+}
+.xp-chip img {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+.xp-more {
+  margin-top: 16px;
+  font: var(--type-small);
+  color: var(--text-secondary);
+}
+
+/* ---------- Below 1280px: one column, meta under the name ---------- */
+@media (max-width: 1279.98px) {
+  .xp-cols {
+    grid-template-columns: 1fr;
+    row-gap: 40px;
+    margin-top: 32px;
+  }
+  .xp-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    padding: 12px 14px;
+  }
+  .xp-name {
+    max-width: none;
+  }
+  .xp-meta {
+    font: var(--type-caption);
+    text-align: left;
+  }
+  .xp-stack {
+    margin-top: 40px;
+  }
+  .xp-groups {
+    grid-template-columns: 1fr;
+    row-gap: 16px;
+  }
+  .xp-chips {
+    gap: 8px;
+  }
+  .xp-chip {
+    padding: 6px 12px;
+  }
+}

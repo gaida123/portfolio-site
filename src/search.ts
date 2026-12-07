@@ -19,7 +19,7 @@ export const entries: Entry[] = [
     detail: search.pageDetail,
     kind: k.page,
     to: n.path,
-    keywords: n.path === '/about' ? `${about.name} ${about.subtitle} ${about.stackLabel} ${site.locationLines.join(' ')}` : undefined,
+    keywords: n.path === '/about' ? `${about.name} ${about.bio.join(' ')} ${site.locationLines.join(' ')}` : undefined,
   })),
   ...projects.items.map((p) => ({
     title: p.name,
@@ -29,9 +29,9 @@ export const entries: Entry[] = [
     state: { slug: p.name },
     keywords: `${p.tags} ${p.summary}`,
   })),
-  ...work.jobs.map((j) => ({ title: j.company, detail: j.role, kind: k.work, to: '/work', keywords: j.summary })),
-  ...community.stops.map((s) => ({ title: s.name, detail: s.role, kind: k.community, to: '/community', keywords: s.blurb })),
-  ...about.stack.flatMap((g) => g.tools.map((t) => ({ title: t.name, detail: g.group, kind: k.skill, to: '/about' }))),
+  ...work.jobs.map((j) => ({ title: j.company, detail: j.role, kind: k.work, to: '/experience', keywords: j.summary })),
+  ...community.stops.map((s) => ({ title: s.name, detail: s.role, kind: k.community, to: '/experience', keywords: s.blurb })),
+  ...about.stack.flatMap((g) => g.tools.map((t) => ({ title: t.name, detail: g.group, kind: k.skill, to: '/experience' }))),
   ...about.elsewhere.map((l) => ({
     title: l.href.startsWith('mailto:') ? prompts.email : l.label,
     detail: l.href.replace(/^(https?:\/\/|mailto:)/, ''),

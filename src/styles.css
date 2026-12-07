@@ -10,20 +10,20 @@
   --action-play: #6fd51d;
   --action-on-play: #0b1a05;
 
-  --font-ui: 'Figtree', system-ui, sans-serif;
-  --font-display: 'Anton', Impact, sans-serif;
-  --font-projects: 'Big Shoulders Display', var(--font-display);
-  --font-community: 'Barlow Condensed', var(--font-display);
+  --font-ui: "Figtree", system-ui, sans-serif;
+  --font-display: "Anton", Impact, sans-serif;
 
   /* Type scale: every UI text style is one of these. Weights are 400 and 600 only. */
   --type-caption: 400 13.5px/18px var(--font-ui);
   --type-label: 600 13.5px/18px var(--font-ui); /* used in caps */
   --type-small: 400 15px/21px var(--font-ui);
-  --type-body: 400 16.5px/21px var(--font-ui);
-  --type-meta: 600 16.5px/21px var(--font-ui); /* body at 600: names, sources, buttons */
+  --type-body: 400 16.5px/24px var(--font-ui);
+  --type-meta: 600 16.5px/24px var(--font-ui); /* body at 600: names, sources, buttons */
   --type-lead: 400 19.5px/28.5px var(--font-ui);
   --type-title: 600 21px/27px var(--font-ui);
   --type-heading: 600 24px/30px var(--font-ui);
+  --type-display-sm: 600 33px/1.05 var(--font-ui); /* project slide titles */
+  --type-display: 600 48px/52.5px var(--font-ui); /* project page title */
 
   --radius-card: 0;
   --radius-avatar: 4.5px;
@@ -82,8 +82,8 @@ button {
 }
 
 /* ---------- Input modes ---------- */
-html[data-input='keyboard'],
-html[data-input='keyboard'] * {
+html[data-input="keyboard"],
+html[data-input="keyboard"] * {
   cursor: none !important;
 }
 :focus-visible {
@@ -91,7 +91,7 @@ html[data-input='keyboard'] * {
   outline-offset: 3px;
 }
 /* Items in the focus model are marked by the ring instead (touch has no ring, so it keeps the outline). */
-html:not([data-touch='true']) [data-focus-id]:focus-visible {
+html:not([data-touch="true"]) [data-focus-id]:focus-visible {
   outline: none;
 }
 
@@ -133,7 +133,7 @@ html:not([data-touch='true']) [data-focus-id]:focus-visible {
     height var(--ring-ms) var(--ring-ease),
     opacity 150ms;
 }
-html[data-touch='true'] .ring {
+html[data-touch="true"] .ring {
   display: none;
 }
 
@@ -151,20 +151,15 @@ html[data-touch='true'] .ring {
     transform var(--card-ms) ease-out,
     box-shadow var(--card-ms) ease-out;
 }
-html:not([data-touch='true']) .card[data-focused] {
+html:not([data-touch="true"]) .card[data-focused] {
   z-index: 1;
   transform: scale(var(--focus-scale));
   box-shadow: 0 12px 36px rgb(var(--glow) / 0.55);
 }
 
-/* ---------- Labels: caps + tracking only for a label that names a group (and the sub-page h1 below).
-   Metadata (location, result kinds, sources) stays in sentence case. ---------- */
-.menu-label,
-.search-label,
-.stack-label {
+/* ---------- Labels: sentence case everywhere, like Home's section titles ---------- */
+.search-label {
   font: var(--type-label);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--text-secondary);
 }
 
@@ -328,9 +323,6 @@ span.hint {
   flex-direction: column;
   background: var(--bg-panel);
 }
-.menu-label {
-  margin: 0 0 12px 18px;
-}
 .menu-panel ul {
   display: grid;
   gap: 6px;
@@ -341,7 +333,7 @@ span.hint {
   font: var(--type-heading);
   color: var(--text-secondary);
 }
-.menu-item[aria-current='page'] {
+.menu-item[aria-current="page"] {
   color: var(--text-primary);
 }
 .menu-item[data-focused] {
@@ -373,10 +365,16 @@ span.hint {
   clip-path: inset(60px 60px 62px);
 }
 .backdrop::after {
-  content: '';
+  content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(to bottom, rgb(37 40 46 / 0.6), rgb(37 40 46 / 0.7) 60%, var(--bg-screen)) /* 0.6: header and "Explore" text clear 4.5:1 */;
+  background: linear-gradient(
+      to bottom,
+      rgb(37 40 46 / 0.6),
+      rgb(37 40 46 / 0.7) 60%,
+      var(--bg-screen)
+    )
+    /* 0.6: header and "Explore" text clear 4.5:1 */;
 }
 
 .home {
@@ -384,8 +382,6 @@ span.hint {
 }
 .home-explore {
   margin-bottom: 12px;
-  font: var(--type-heading);
-  color: var(--text-secondary);
 }
 .home-row {
   display: flex;
@@ -422,11 +418,16 @@ span.hint {
 }
 /* Same language as work capsules: soft black fade, just from the right for the title */
 .hero-portrait::after {
-  content: '';
+  content: "";
   position: absolute;
   inset: 0 0 0 auto;
   width: 220px;
-  background: linear-gradient(to right, rgb(11 8 4 / 0), rgb(11 8 4 / 0.75) 55%, #0b0804);
+  background: linear-gradient(
+    to right,
+    rgb(11 8 4 / 0),
+    rgb(11 8 4 / 0.75) 55%,
+    #0b0804
+  );
 }
 /* Explore card titles share one type style across hero + capsules */
 .hero-title,
@@ -455,24 +456,26 @@ span.hint {
   width: 188.229px;
   height: 274.5px;
 }
+.capsule-wide {
+  width: 389.958px; /* two capsules plus the 13.5px gap between them */
+}
 .capsule::after {
-  content: '';
+  content: "";
   position: absolute;
   inset: auto 0 0;
   height: var(--scrim-h);
   background: var(--scrim);
 }
 
-.capsule-work {
-  --glow: 242 128 31;
-  --scrim-h: 120px;
-  --scrim: linear-gradient(to bottom, rgb(18 10 4 / 0), rgb(18 10 4 / 0.92) 55%, #120a04);
-  background: #120a04;
-}
 .capsule-projects {
   --glow: 140 77 242;
   --scrim-h: 105.879px;
-  --scrim: linear-gradient(to bottom, rgb(7 6 15 / 0), rgb(7 6 15 / 0.92) 55%, #07060f);
+  --scrim: linear-gradient(
+    to bottom,
+    rgb(7 6 15 / 0),
+    rgb(7 6 15 / 0.92) 55%,
+    #07060f
+  );
   background: #07060f;
 }
 .capsule-cover {
@@ -482,21 +485,26 @@ span.hint {
   height: 100%;
   object-fit: cover;
 }
-.capsule-work .capsule-cover {
-  object-position: center 30%;
-}
 .capsule-projects .capsule-cover {
   object-position: center 40%;
 }
 
-.capsule-community {
+.capsule-experience {
   --glow: 51 128 255;
   --scrim-h: 110px;
-  --scrim: linear-gradient(to bottom, rgb(6 10 18 / 0), rgb(6 10 18 / 0.92) 55%, #060a12);
+  --scrim: linear-gradient(
+    to bottom,
+    rgb(6 10 18 / 0),
+    rgb(6 10 18 / 0.92) 55%,
+    #060a12
+  );
   background: #060a12;
 }
-.capsule-community .capsule-cover {
+.capsule-experience .capsule-cover {
   object-position: center 40%;
+}
+.capsule-wide .capsule-cover {
+  object-position: center 62%; /* wide crop: shift the photo up so the group sits above the title */
 }
 /* Reading rail: equal cards, horizontal scroll when they overflow */
 .rail {
@@ -520,12 +528,13 @@ span.hint {
   flex-direction: column;
   gap: 8px;
   width: 310.5px; /* four fit the 1296px row; extras scroll */
-  height: 132px;
+  height: 138px;
   padding: 18px 20px;
   background: var(--bg-raised);
 }
 .rail-source {
-  font: var(--type-meta);
+  margin-top: auto; /* pin to card bottom so sources line up across cards */
+  font: var(--type-caption); /* quieter than the headline so the title leads */
   color: var(--text-secondary);
 }
 .reading-title {
@@ -541,22 +550,18 @@ span.hint {
 .sub {
   padding: 42.75px 72px 57px; /* header and prompt bar zones */
 }
-.sub::before {
-  content: '';
-  display: block;
-  height: 0.75px;
-  margin-bottom: 48px;
-  background: var(--line-subtle);
-}
-.heading-label {
-  font: var(--type-meta);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-.heading-sub {
-  margin-top: 6px;
-  font: var(--type-body);
+/* Page and section titles: one style everywhere (Home's Explore / Now reading, every sub-page) */
+.page-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: var(--type-heading);
   color: var(--text-secondary);
+}
+.page-title svg {
+  width: 0.9em;
+  height: 0.9em;
+  flex-shrink: 0;
 }
 strong {
   font-weight: 600;
@@ -579,141 +584,330 @@ strong {
   object-position: 50% 44%;
 }
 .about-photo::after {
-  content: '';
+  content: "";
   position: absolute;
   inset: 0;
   background:
-    /* Soft blend into the copy column; keep the photo opaque to the top and bottom edges */
-    linear-gradient(90deg, var(--bg-screen), rgb(37 40 46 / 0.45) 18%, rgb(37 40 46 / 0) 48%);
+    /* Soft blend into the copy column; keep the photo opaque to the top and bottom edges */ linear-gradient(
+    90deg,
+    var(--bg-screen),
+    rgb(37 40 46 / 0.45) 18%,
+    rgb(37 40 46 / 0) 48%
+  );
 }
-.about-name {
-  font: 400 72px/1 var(--font-ui);
-  letter-spacing: -2.16px;
+/* Desktop: the bio block sits vertically centred in the frame (auto margins are 0 once the frame is auto-height on mobile) */
+.about {
+  display: flex;
+  flex-direction: column;
 }
-.about-lead {
-  width: 690px;
-  margin-top: 18px;
+.about-bio {
+  margin-block: auto;
+}
+/* Bio: a bright intro line, then short paragraphs; links are underlined words in the sentence */
+.about-bio {
+  display: grid;
+  gap: 18px;
+  width: 780px;
   font: var(--type-lead);
   color: var(--text-secondary);
 }
-/* Facts and tech stack: one table form, one 828px column (both hairlines share both edges) */
-.about-facts,
-.stack {
-  width: 828px;
-  margin-top: 42px;
-  padding-top: 24px;
-  border-top: 0.75px solid var(--line-subtle);
+/* Placeholder cards: photos show a soft sweeping shine until they load, then develop in */
+:is(
+  .hero-portrait img,
+  .capsule-cover,
+  .about-photo img,
+  .slide-panel img,
+  .media-slide > img,
+  .media-thumbs img,
+  .detail-cover,
+  .up-next img
+) {
+  &:not([data-loaded]) {
+    background: linear-gradient(
+        100deg,
+        var(--bg-panel) 40%,
+        color-mix(in srgb, var(--bg-panel), white 7%) 50%,
+        var(--bg-panel) 60%
+      )
+      0 0 / 300% 100%;
+    animation: placeholder-shine 1.4s linear infinite;
+  }
+  &[data-loaded] {
+    animation: img-develop 0.5s ease-out;
+  }
 }
-.about-ctas {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 42px;
+@keyframes placeholder-shine {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
 }
-.about-ctas-center {
-  justify-content: center;
+@keyframes img-develop {
+  from {
+    filter: blur(8px) brightness(0.6);
+  }
 }
-/* Projects: sit under the carousel dots, same absolute plane as the controls */
-.projects-ctas {
-  position: absolute;
-  top: 720px;
-  left: 0;
-  right: 0;
-  z-index: 1;
-  margin-top: 0;
-}
-/* Quieter than the About CTAs — raised surface, no loud fills */
-.projects-ctas .about-cta,
-.community-ctas .about-cta,
-.work-ctas .about-cta {
-  background: var(--bg-raised);
-  color: var(--text-secondary);
-}
-.projects-ctas .about-cta:hover,
-.projects-ctas .about-cta:focus-visible,
-.community-ctas .about-cta:hover,
-.community-ctas .about-cta:focus-visible,
-.work-ctas .about-cta:hover,
-.work-ctas .about-cta:focus-visible {
-  color: var(--text-primary);
-}
-.about-cta-projects {
-  background: #1a6bf2;
-}
-.about-cta-work {
-  background: #0f9f6e;
-}
-.about-cta-community {
-  background: #d45a2a;
-}
-.about-cta-about {
-  background: #7b6ad6; /* matches the Get to know me hero glow */
-}
-.facts {
-  display: grid;
-  gap: 12px;
-  font: var(--type-body);
-}
-.facts > div {
-  display: flex;
-  gap: 18px;
-}
-.facts dt {
-  flex: none;
-  width: 162px; /* fits "Design & Workflow" on one line */
-  color: var(--text-secondary);
-}
-.facts dd {
-  flex: 1;
-  min-width: 0;
-  font-weight: 400; /* colour already sets it apart from the dt */
-}
-.facts-links {
-  display: flex;
-  gap: 21px;
-}
-.facts-links a {
-  /* Room for the focus ring without moving the text */
-  margin: -3px -6px;
-  padding: 3px 6px;
-  text-decoration: underline;
-  text-underline-position: from-font;
-}
-.stack-label {
-  margin-bottom: 12px;
-}
-/* Tools sit on four equal columns, so they line up from group to group */
-.stack-tools {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0 18px;
+@media (prefers-reduced-motion: reduce) {
+  :is(
+    .hero-portrait img,
+    .capsule-cover,
+    .about-photo img,
+    .slide-panel img,
+    .media-slide > img,
+    .media-thumbs img,
+    .detail-cover,
+    .up-next img
+  ) {
+    animation: none !important;
+  }
 }
 
-/* ---------- Projects ---------- */
-.projects.sub::before {
-  margin-bottom: 0; /* head is absolutely placed with the carousel, not under the hairline */
-}
-.projects-head {
-  position: absolute;
-  top: 148px; /* nudged up with the rest of the block */
-  left: 72px;
-  right: 72px;
-  z-index: 1;
+/* About motion row: a lane, the paragraph's full width, where a little Steam train runs into an invisible wall.
+   It runs once (crash at 6s) and stays wrecked; the red flash fires once; the smoke keeps rising after. */
+.about-motion {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
 }
-.pill-btn {
-  display: inline-block;
-  padding: 10.5px 21px;
-  border-radius: var(--radius-pill);
-  font: var(--type-meta);
-  color: #fff;
+.about-track {
+  container-type: inline-size; /* the train's run length is the lane's width (cqw) */
+  position: relative;
+  flex: 1;
+  height: 40px;
+  animation: track-shake 0.45s linear 6s 1;
 }
+.about-train {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 64px;
+  height: 32px;
+  overflow: visible;
+  fill: var(--text-secondary);
+  transform-origin: right bottom;
+  animation: train-run 6.9s forwards;
+}
+.train-window {
+  fill: var(--bg-screen);
+}
+.train-wheel {
+  stroke: var(--bg-screen);
+  stroke-width: 1.5;
+}
+.train-puff {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: train-puff 0.9s ease-out infinite;
+}
+.about-crash {
+  position: absolute;
+  right: -14px;
+  bottom: 4px;
+  width: 30px;
+  height: 30px;
+  overflow: visible;
+  stroke: #e5484d; /* red impact flash */
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  opacity: 0;
+  animation: train-crash 0.6s ease-out 6s 1 both;
+}
+/* Speed up across the lane (0–87%, 6s), crumple on the wall, bounce back and tip over, then stay */
+@keyframes train-run {
+  0% {
+    translate: 0 0;
+    opacity: 0;
+    animation-timing-function: ease-in;
+  }
+  5% {
+    opacity: 1;
+    animation-timing-function: ease-in;
+  }
+  87% {
+    translate: calc(100cqw - 64px) 0;
+    rotate: 0deg;
+    scale: 1 1;
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
+  91% {
+    translate: calc(100cqw - 64px) 0;
+    scale: 0.82 1.06; /* crumple against the wall */
+  }
+  100% {
+    translate: calc(100cqw - 74px) 0;
+    rotate: -10deg;
+    scale: 0.9 1;
+    opacity: 1;
+  }
+}
+@keyframes train-crash {
+  0% {
+    opacity: 0;
+    scale: 0.3;
+  }
+  30% {
+    opacity: 1;
+    scale: 1;
+  }
+  100% {
+    opacity: 0;
+    scale: 1.5;
+  }
+}
+@keyframes track-shake {
+  25% {
+    translate: 3px -1px;
+  }
+  55% {
+    translate: -3px 1px;
+  }
+  80% {
+    translate: 2px 0;
+  }
+}
+/* After the crash, grey smoke balls keep puffing up from the wreck and fading */
+.about-smoke {
+  position: absolute;
+  right: -6px;
+  bottom: 6px;
+  width: 34px;
+  height: 27px;
+  overflow: visible;
+  fill: var(--text-secondary);
+  opacity: 0;
+  animation: train-smoke 2.4s ease-out 6.1s infinite;
+}
+@keyframes train-smoke {
+  0% {
+    opacity: 0;
+    translate: 0 0;
+    scale: 0.4;
+  }
+  20% {
+    opacity: 0.85;
+    translate: 0 -4px;
+    scale: 1;
+  }
+  100% {
+    opacity: 0;
+    translate: -6px -34px;
+    scale: 1.5;
+  }
+}
+/* Steam puffs drift back and up from the chimney */
+@keyframes train-puff {
+  0% {
+    opacity: 0.7;
+    translate: 0 0;
+    scale: 0.6;
+  }
+  100% {
+    opacity: 0;
+    translate: -9px -9px;
+    scale: 1.8;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-track,
+  .about-train,
+  .train-puff,
+  .about-crash,
+  .about-smoke {
+    animation: none;
+  }
+  .train-puff {
+    display: none;
+  }
+}
+/* Seen today: skip straight to the wreck (negative delay = already finished); text and ring are just there; smoke keeps going */
+.about-seen .about-train {
+  animation-delay: -6.9s;
+}
+.about-seen .about-track,
+.about-seen .about-crash,
+.about-seen .about-bio > p {
+  animation: none !important;
+}
+body:has(.about-seen) .ring {
+  animation: none !important;
+}
+.about-seen .about-smoke {
+  animation-delay: 0s;
+}
+
+/* The paragraphs fade in one by one behind the train; the last is in just before the crash (6s) */
+.about-bio > p:not(.about-intro) {
+  animation: bio-reveal 0.8s ease-out both;
+}
+.about-bio > p:nth-of-type(2) {
+  animation-delay: 0.9s;
+}
+.about-bio > p:nth-of-type(3) {
+  animation-delay: 2s;
+}
+.about-bio > p:nth-of-type(4) {
+  animation-delay: 3.1s;
+}
+.about-bio > p:nth-of-type(5) {
+  animation-delay: 4s;
+}
+.about-bio > p:nth-of-type(6) {
+  animation-delay: 4.9s;
+}
+/* The controller ring starts on GitHub, so it waits for the "Say hi" line instead of framing empty space */
+body:has(.about) .ring {
+  animation: ring-wait 0.8s ease-out 4s both;
+}
+@keyframes ring-wait {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes bio-reveal {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .about-bio > p,
+  body:has(.about) .ring {
+    animation: none !important;
+  }
+}
+.about-intro {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.about-bio a {
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-decoration-color: var(--line-subtle);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 5px;
+  transition: text-decoration-color var(--card-ms) ease-out;
+}
+.about-bio a:hover {
+  text-decoration-color: var(--text-primary);
+}
+/* The page links line is an aside: a step smaller and dimmer than the bio (still well above 4.5:1) */
+.about-more {
+  font: var(--type-body);
+  color: color-mix(in srgb, var(--text-secondary) 75%, var(--bg-screen));
+}
+.about-bio .about-more a {
+  color: var(--text-secondary);
+}
+/* ---------- Projects ---------- */
 .carousel {
   position: absolute;
   /* 30px under the head (148 + ~42 + 30) */
-  top: calc((100% - 900px) / 2 + 220px);
+  top: calc(
+    (100% - 900px) / 2 + 209px
+  ); /* carousel + dots centred between header (43) and prompt bar (843) */
   left: 0;
   right: 0;
   height: 435px;
@@ -728,16 +922,19 @@ strong {
   overflow: hidden;
   background: var(--bg-panel);
   translate: calc(var(--offset) * 738px) 0;
+  /* Gentle ease-in-out: the ring's expo-out covers most of the 738px in the first frames and blurs the text */
+  --slide-ms: 480ms;
+  --slide-ease: cubic-bezier(0.45, 0, 0.2, 1);
   /* Only the centre card and its two neighbours are ever on screen; a card leaving stays visible until it is off */
   visibility: hidden;
   transition:
-    translate var(--ring-ms) var(--ring-ease),
-    visibility 0s var(--ring-ms);
+    translate var(--slide-ms) var(--slide-ease),
+    visibility 0s var(--slide-ms);
 }
 .slide.near {
   visibility: visible;
   transition:
-    translate var(--ring-ms) var(--ring-ease),
+    translate var(--slide-ms) var(--slide-ease),
     visibility 0s;
 }
 .slide[aria-hidden] {
@@ -746,6 +943,14 @@ strong {
 .carousel.instant .slide,
 .slide.snap {
   transition: none;
+}
+/* Text dims on side cards and fades up once the centre card has mostly settled, so nothing readable races past */
+.slide-text {
+  transition: opacity 220ms ease-out calc(var(--slide-ms) * 0.55);
+}
+.slide[aria-hidden] .slide-text {
+  opacity: 0.35;
+  transition: opacity 150ms ease-out;
 }
 .slide-text {
   position: absolute;
@@ -757,7 +962,7 @@ strong {
   width: 288px;
 }
 .slide-text h2 {
-  font: 600 33px/1.05 var(--font-ui);
+  font: var(--type-display-sm);
   letter-spacing: -0.66px;
 }
 .slide-meta {
@@ -772,9 +977,8 @@ strong {
   font: var(--type-caption);
   color: var(--text-secondary);
 }
-.slide-text .pill-btn {
+.slide-text .btn {
   margin-top: 12px;
-  background: var(--bg-raised);
 }
 .slide-panel {
   position: absolute;
@@ -798,7 +1002,7 @@ strong {
 }
 .carousel-controls {
   position: absolute;
-  top: 672px; /* under the carousel */
+  top: 661px; /* under the carousel */
   left: 0;
   right: 0;
   display: flex;
@@ -829,7 +1033,7 @@ strong {
   padding: 50.25px 72px 48px;
 }
 .detail h1 {
-  font: 600 48px/52.5px var(--font-ui);
+  font: var(--type-display);
 }
 .detail-tagline {
   margin-top: 3px;
@@ -981,7 +1185,7 @@ strong {
   color: var(--text-secondary);
 }
 .tags li:not(:last-child)::after {
-  content: '·';
+  content: "·";
   margin: 0 7.5px;
 }
 .detail-actions {
@@ -998,7 +1202,9 @@ strong {
   background: var(--bg-raised);
   font: var(--type-meta);
   white-space: nowrap;
-  transition: background var(--card-ms), color var(--card-ms);
+  transition:
+    background var(--card-ms),
+    color var(--card-ms);
 }
 .btn-primary {
   background: var(--action-play);
@@ -1136,7 +1342,7 @@ strong {
   padding: 9px 12px;
   text-align: left;
 }
-.search-row[aria-selected='true'] {
+.search-row[aria-selected="true"] {
   background: var(--bg-raised);
 }
 .search-text {
@@ -1186,7 +1392,8 @@ strong {
     --focus-scale: 1;
   }
   .slide,
-  .slide.near {
+  .slide.near,
+  .slide-text {
     transition: none;
   }
 }
@@ -1282,7 +1489,10 @@ strong {
     font-size: 28px;
   }
   .capsule {
-    zoom: var(--capsule-zoom, 1); /* set in main.tsx so the three share one row */
+    zoom: var(
+      --capsule-zoom,
+      1
+    ); /* set in main.tsx so the three share one row */
     height: calc(274.5px * 0.85 * 0.85); /* another ~15% shorter */
   }
   .home-row + .home-explore {
@@ -1295,20 +1505,13 @@ strong {
   }
   .reading {
     width: min(280px, 78vw);
-    height: 132px; /* same height as desktop */
+    height: 138px; /* same height as desktop */
   }
 
   /* Sub-pages: space under the header so titles aren't tight against chrome */
   .sub {
-    padding: 24px 20px 81px;
+    padding: 40px 20px 81px;
   }
-  .sub::before {
-    margin-bottom: 24px;
-  }
-  .projects.sub::before {
-    margin-bottom: 24px; /* desktop zeroes this for the absolute head */
-  }
-
   /* About */
   .about-photo {
     position: relative;
@@ -1320,50 +1523,29 @@ strong {
     object-position: 50% 44%;
   }
   .about-photo::after {
-    background: linear-gradient(180deg, rgb(37 40 46 / 0) 55%, var(--bg-screen));
+    background: linear-gradient(
+      180deg,
+      rgb(37 40 46 / 0) 55%,
+      var(--bg-screen)
+    );
   }
-  .about-name {
-    font-size: 48px;
-    letter-spacing: -1.4px;
-  }
-  .about-lead,
-  .about-facts,
-  .stack {
+  .about-bio {
     width: auto;
-  }
-  .about-lead {
-    font-size: 18px;
-  }
-  .facts dt {
-    width: 96px;
-  }
-  .facts-links {
-    flex-wrap: wrap;
-    gap: 12px 21px;
-  }
-  .stack-tools {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    font-size: 17px;
+    line-height: 26px;
   }
 
   /* Projects: the carousel becomes a stacked list */
   .projects {
-    padding-bottom: 28px;
-  }
-  .projects-head {
-    position: static;
-    flex-wrap: wrap;
-    gap: 16px;
-  }
-  .projects-ctas {
-    position: static;
-    margin: 8px 20px 81px;
+    padding-bottom: 0; /* the frame holds only the title here; the list below clears the prompt bar */
   }
   .carousel {
     position: static;
     display: grid;
     gap: 28px;
     height: auto;
-    padding: 0 20px 28px;
+    padding: 0 20px 81px; /* clear the prompt bar */
     overflow: visible;
   }
   .slide,
@@ -1500,5 +1682,4 @@ strong {
   .prompt .hint {
     min-height: 44px;
   }
-
 }

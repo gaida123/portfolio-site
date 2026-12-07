@@ -1,9 +1,8 @@
-import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { pageCtas, projects } from '../content'
+import { projects } from '../content'
 import { useFocus } from '../focus-context'
 import { peekProjectSlug, takeProjectSlug } from '../project-return'
-import { Heading } from '../ui'
 
 export default function Projects() {
   const { desktop, focusProps, focusedId, keys, mode } = useFocus()
@@ -18,14 +17,18 @@ export default function Projects() {
   }
   const [index, setIndex] = useState(() => Math.max(0, wanted()))
   const [instant, setInstant] = useState(false)
+  // Last step direction: with an even count the card opposite the centre could sit on either side.
+  const [dir, setDir] = useState(1)
+  // One frame where a card wrapping into view is parked just offscreen, so it slides in instead of popping.
+  const [staging, setStaging] = useState(false)
+  const carousel = useRef<HTMLDivElement>(null)
   const active = useRef<HTMLDivElement>(null)
-  // Used so a card that flips sides in the loop can snap instead of sliding over the centre.
-  const prevIndex = useRef(index)
+  const prev = useRef({ index, dir })
   const indexRef = useRef(index)
 
-  const slot = (i: number, at: number) => {
+  const slot = (i: number, at: number, d: number) => {
     let offset = (((i - at) % n) + n) % n
-    if (offset > n / 2) offset -= n
+    if (offset > n / 2 || (offset === n / 2 && d > 0)) offset -= n // the leaving card exits on its own side
     return offset
   }
 
@@ -34,16 +37,28 @@ export default function Projects() {
     const step = Math.abs(next - index)
     // Neighbours glide. A jump across several slides (the dots) cuts instead, because cards
     // that wrap around the loop would otherwise slide across the screen.
-    setInstant(step > 1 && step < n - 1)
+    const cut = step > 1 && step < n - 1
+    setInstant(cut)
+    if (!cut && step) {
+      setDir(next === (index + 1) % n ? 1 : -1)
+      setStaging(true)
+    }
     setIndex(next)
   }
   const goRef = useRef(go)
   goRef.current = go
 
   useEffect(() => {
-    prevIndex.current = index
+    prev.current = { index, dir }
     indexRef.current = index
-  }, [index])
+  }, [index, dir])
+
+  // Flush the parked position to style before moving the card on, so the browser animates from there.
+  useLayoutEffect(() => {
+    if (!staging) return
+    carousel.current?.getBoundingClientRect()
+    setStaging(false)
+  }, [staging])
 
   // While the slide has the focus, ←/→ change the slide instead of moving focus.
   useEffect(() => {
@@ -92,9 +107,7 @@ export default function Projects() {
   return (
     <>
       <div className="frame sub projects">
-        <div className="projects-head">
-          <Heading label={projects.label} />
-        </div>
+        <h1 className="sr-only">{projects.label}</h1>
         <div className="carousel-controls">
           <div className="dots" aria-hidden="true">
             {items.map((p, i) => (
@@ -108,19 +121,19 @@ export default function Projects() {
 
       {/* Every card sits in the centre slot and is shifted by its distance from the current one,
           so the loop needs no cloned cards and the focus ring never has to move. */}
-      <div className={`carousel${instant ? ' instant' : ''}`}>
+      <div ref={carousel} className={`carousel${instant ? ' instant' : ''}`}>
         {items.map((p, i) => {
-          const offset = slot(i, index)
-          // With an even count, the far card flips sides on every step; snap so it never
-          // stays visible while crossing the active slide.
-          const jump = Math.abs(offset - slot(i, prevIndex.current)) > 1
+          const target = slot(i, index, dir)
+          // A card that wraps around the loop never crosses the screen: it snaps while offscreen.
+          const jump = Math.abs(target - slot(i, prev.current.index, prev.current.dir)) > 1
+          const offset = staging && jump && Math.abs(target) <= 1 ? Math.sign(target) * 2 : target
           const on = i === index
           // Below 1280px the cards are a plain stacked list, so every card is live.
           const live = on || !desktop
           return (
             <div
               key={p.name}
-              className={`slide${Math.abs(offset) <= 1 ? ' near' : ''}${jump ? ' snap' : ''}`}
+              className={`slide${Math.abs(target) <= 1 ? ' near' : ''}${jump && (staging || Math.abs(target) > 1) ? ' snap' : ''}`}
               style={{ '--offset': offset } as CSSProperties}
               // Clicking a neighbour brings it to the centre. Only "Read more" opens the link.
               {...(!live && { 'aria-hidden': true, onClick: () => go(i) })}
@@ -133,7 +146,7 @@ export default function Projects() {
                 <p className="slide-tags">{p.tags}</p>
                 {p.slug && (
                   <Link
-                    className="pill-btn"
+                    className="btn"
                     to={`/projects/${p.slug}`}
                     // On desktop the card holds the focus and Enter / A presses this button.
                     tabIndex={desktop ? -1 : undefined}
@@ -155,18 +168,6 @@ export default function Projects() {
             </div>
           )
         })}
-      </div>
-      <div className="about-ctas about-ctas-center projects-ctas">
-        {pageCtas('projects').map((c) => (
-          <Link
-            key={c.to}
-            to={c.to}
-            className={`pill-btn about-cta about-cta-${c.tone}`}
-            {...focusProps(`projects:${c.tone}`)}
-          >
-            {c.label}
-          </Link>
-        ))}
       </div>
     </>
   )
