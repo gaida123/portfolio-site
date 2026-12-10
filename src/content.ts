@@ -208,7 +208,7 @@ export const projects = {
         'Tells new BC sole proprietors which registrations, taxes and hiring rules apply to them. Three AI agents check official sources, cite every claim and give next steps.',
       tags: 'Python · FastAPI · Next.js · TypeScript · TiDB Cloud · Gemini API · RAG',
       slug: 'etika',
-      demo: 'https://etika-pearl.vercel.app', // swap to https://etika.gaidaamzar.com once its DNS record exists
+      demo: 'https://etika.gaidaamzar.com',
       image: { src: '/assets/project-etika.webp', width: '201.78%', height: '100%', left: '-50.89%' },
     },
     {
