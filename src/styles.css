@@ -977,7 +977,9 @@ body:has(.about) .ring {
   font: var(--type-caption);
   color: var(--text-secondary);
 }
-.slide-text .btn {
+.slide-actions {
+  display: flex;
+  gap: 12px;
   margin-top: 12px;
 }
 .slide-panel {
@@ -1205,6 +1207,9 @@ body:has(.about) .ring {
   transition:
     background var(--card-ms),
     color var(--card-ms);
+}
+.btn-demo {
+  grid-column: 1 / -1; /* its own row above GitHub and Devpost */
 }
 .btn-primary {
   background: var(--action-play);

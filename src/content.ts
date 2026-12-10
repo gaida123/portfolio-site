@@ -191,6 +191,7 @@ export type Project = {
   meta: string
   summary: string
   tags: string
+  demo?: string // live demo; shows a "Try demo" button
   slug?: string // has a detail page at /projects/<slug> (see projectDetails); "Read more" goes there
   image?: { src: string; width: string; height: string; left?: string } // crop inside the 360×399 panel
 }
@@ -198,6 +199,7 @@ export type Project = {
 export const projects = {
   label: 'Projects',
   readMore: 'Read more',
+  tryDemo: 'Try demo',
   items: [
     {
       name: 'Etika',
@@ -206,7 +208,18 @@ export const projects = {
         'Tells new BC sole proprietors which registrations, taxes and hiring rules apply to them. Three AI agents check official sources, cite every claim and give next steps.',
       tags: 'Python · FastAPI · Next.js · TypeScript · TiDB Cloud · Gemini API · RAG',
       slug: 'etika',
+      demo: 'https://etika-pearl.vercel.app', // swap to https://etika.gaidaamzar.com once its DNS record exists
       image: { src: '/assets/project-etika.webp', width: '201.78%', height: '100%', left: '-50.89%' },
+    },
+    {
+      name: 'Intuition',
+      meta: 'Web / AI · 2026 · Best Use of Replit, KickStart 2026',
+      summary:
+        'Walks small business owners through an insurance claim after water or fire damage. It shows the next step, works out lost income from past sales and builds the claim package as one PDF.',
+      tags: 'React · TypeScript · Express · PostgreSQL · Replit',
+      slug: 'intuition',
+      demo: 'https://intuition.gaidaamzar.com',
+      image: { src: '/assets/projects/intuition-1.webp', width: '230.8%', height: '100%' },
     },
     {
       name: 'PolterGuide',
@@ -227,8 +240,8 @@ export const projects = {
       image: { src: '/assets/lockout-session.webp', width: '100%', height: '135.34%' },
     },
     {
-      // TODO: add a link if there is one.
       name: 'Rhume',
+      demo: 'https://rhume.gaidaamzar.com',
       meta: 'Product · 2026 · 1st Place, UBC BizTech Product+ 2026',
       summary:
         "An SAP Joule concept that uses wastewater flu data to move Shoppers Drug Mart medicine between regions before demand spikes. In a simulated 2023-24 flu season it cut empty-shelf days for children's fever and cold medicine by 76%.",
@@ -348,6 +361,84 @@ export const projectDetails: Record<string, ProjectDetail> = {
     ],
   },
 
+  intuition: {
+    tagline: 'Insurance claims, explained for small business owners.',
+    summary:
+      'Intuition walks small business owners through every step of an insurance claim after water or fire damage, and builds the claim package for them.',
+    facts: [
+      { label: 'Recognition', value: 'Best Use of Replit, KickStart 2026' },
+      { label: 'Year', value: '2026' },
+      { label: 'Type', value: 'Web / AI' },
+      { label: 'Team', value: 'Gaida Amzar, Avidan Kwok, Alfredo Austin' },
+    ],
+    tags: ['React', 'TypeScript', 'Vite', 'Express', 'PostgreSQL', 'Replit', 'pdf-lib', 'Vitest'],
+    github: 'https://github.com/gaida123/intuition',
+    devpost: 'https://devpost.com/software/intuition-invested-by-togi',
+    highlights: [
+      'Emailed 59 owners and claim professionals to validate the problem',
+      'One clear next step at every stage of the claim',
+      'Lost income worked out from the business’s own sales history',
+      'Claim package built and emailed as one PDF',
+    ],
+    cover: '/assets/projects/intuition-2.webp',
+    media: shots('intuition', [
+      'Intuition landing page: get paid for the days you were closed',
+      'Dashboard with one clear next step',
+      'Every step left in the claim, in order',
+      'Questions from the insurer, with due dates and answers',
+      'Costs and receipts to review and confirm',
+      'Lost income worked out from past sales',
+      'Payments from the insurer and what is still owed',
+      'The claim package, with what to fix before sending',
+    ]),
+    sections: [
+      {
+        title: 'Why we built it',
+        blocks: [
+          'When a small business gets hit by a burst pipe or a kitchen fire, what happens after the cleanup crew leaves? It turns into a second, slower disaster made of paperwork. The owner has to dig up receipts, prove how much income was lost, and answer letter after letter from the insurer, often while the doors are still closed.',
+          'Our first idea was a claims helper for homeowners. We switched to small business owners (restaurants, cafés and corner grocery stores) because they have the most money on the line and the least help.',
+        ],
+      },
+      {
+        title: 'What it does',
+        blocks: [
+          [
+            'Always shows the next step, with what you’ve been paid against what you’re still owed',
+            'Reads the evidence: upload receipts and insurer letters, and the amounts and dates are filled in for you to confirm',
+            'Helps you prove what you lost, with a lost-income worksheet built from your own sales history',
+            'Builds the claim package as a clean, sourced PDF, emailed straight from the app',
+          ],
+          'Intuition is built to read any document with Claude. The live demo runs on sample readings for Ruben’s Store, a small Vancouver grocery recovering from water damage.',
+        ],
+      },
+      {
+        title: 'How we built it',
+        blocks: [
+          [
+            'Frontend: Vite, React and TypeScript',
+            'Backend: an Express server for document reading, claims, the waitlist and sending',
+            'Data: PapaParse for sales CSVs, and Replit PostgreSQL for claims and the waitlist',
+            'Documents: pdf-lib generates the claim package',
+            'Tests: Vitest covers the money math, because a wrong number in a claim costs real money',
+          ],
+          'We used Replit to turn a browser-only prototype into a live product. Replit Agent built each feature as one small, scoped task, the Gmail connector powers “Send claim,” and Autoscale publishing hosts the app. Uploaded files stay in the owner’s browser until they choose to send them.',
+        ],
+      },
+      {
+        title: 'Challenges',
+        blocks: [
+          'We started out sure the hardest part was calculating lost income. Our conversations said otherwise: owners don’t understand the claims process or their own policy. We changed the product to lead with what happens next.',
+          'In some provinces, negotiating a claim for someone requires an adjuster licence. We designed Intuition to help owners understand the process and prepare their own claim, not to negotiate for them or give coverage advice.',
+        ],
+      },
+      {
+        title: 'What’s next',
+        blocks: [
+          'A plain-words guide to what happens in a claim, a day-one proof checklist, a policy explainer, and bringing our founding owners from the waitlist onto real claims.',
+        ],
+      },
+    ],
+  },
   polterguide: {
     tagline: 'Zero Training. Instant Proficiency.',
     summary:

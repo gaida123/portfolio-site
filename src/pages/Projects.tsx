@@ -144,17 +144,31 @@ export default function Projects() {
                 <p className="slide-meta">{p.meta}</p>
                 <p className="slide-summary">{p.summary}</p>
                 <p className="slide-tags">{p.tags}</p>
-                {p.slug && (
-                  <Link
-                    className="btn"
-                    to={`/projects/${p.slug}`}
-                    // On desktop the card holds the focus and Enter / A presses this button.
-                    tabIndex={desktop ? -1 : undefined}
-                    onClick={(e) => !live && e.preventDefault()}
-                  >
-                    {projects.readMore}
-                  </Link>
-                )}
+                <div className="slide-actions">
+                  {p.slug && (
+                    <Link
+                      className="btn"
+                      to={`/projects/${p.slug}`}
+                      // On desktop the card holds the focus and Enter / A presses this button.
+                      tabIndex={desktop ? -1 : undefined}
+                      onClick={(e) => !live && e.preventDefault()}
+                    >
+                      {projects.readMore}
+                    </Link>
+                  )}
+                  {p.demo && (
+                    <a
+                      className="btn"
+                      href={p.demo}
+                      target="_blank"
+                      rel="noreferrer"
+                      tabIndex={desktop ? -1 : undefined}
+                      onClick={(e) => !live && e.preventDefault()}
+                    >
+                      {projects.tryDemo}
+                    </a>
+                  )}
+                </div>
               </div>
               <div className={`slide-panel${p.image ? '' : ' slide-panel-empty'}`} aria-hidden="true">
                 {p.image ? (

@@ -21,14 +21,17 @@ function Detail({ slug }: { slug: string }) {
   const { keys } = useFocus()
   const [shot, setShot] = useState(0)
   const scroller = useRef<HTMLDivElement>(null)
-  const github = useRef<HTMLAnchorElement>(null)
+  const actions = useRef<HTMLDivElement>(null)
   const devpost = useRef<HTMLAnchorElement>(null)
   const upNext = useRef<HTMLAnchorElement>(null)
   const n = d.media.length
   const step = (by: number) => setShot((s) => (s + by + n) % n)
   const active = () => document.activeElement
   const nextSelected = () => active() === upNext.current
-  const onActions = () => active() === github.current || active() === devpost.current
+  // The action row, in order: Try demo (if there is one), GitHub, Devpost.
+  const row = () => Array.from(actions.current?.querySelectorAll('a') ?? [])
+  const rowAt = () => row().findIndex((a) => a === active())
+  const onActions = () => rowAt() >= 0
   const atBottom = () => {
     const el = scroller.current
     return !!el && el.scrollTop + el.clientHeight >= el.scrollHeight - 4
@@ -41,7 +44,7 @@ function Detail({ slug }: { slug: string }) {
   const toReading = () => scroller.current?.focus({ preventScroll: true })
 
   // This page scrolls, so instead of a focus ring the keys act directly:
-  // ←/→ gallery then GitHub → Devpost (stops), ↑/↓ scroll, A / Enter opens the selected control, X Devpost, B back.
+  // ←/→ gallery then Try demo → GitHub → Devpost (stops), ↑/↓ scroll, A / Enter opens the selected control, X Devpost, B back.
   useEffect(() => {
     keys.current = (action) => {
       if (action === 'back') {
@@ -88,26 +91,24 @@ function Detail({ slug }: { slug: string }) {
         return true
       }
       if (action === 'right') {
-        if (active() === github.current) {
-          select(devpost.current)
+        if (nextSelected()) return true
+        if (onActions()) {
+          select(row()[rowAt() + 1] ?? row()[rowAt()]) // stops at the end of the row
           return true
         }
-        if (active() === devpost.current || nextSelected()) return true // end of the row
-        // After the last shot, or once you've scrolled into the write-up, → picks GitHub.
+        // After the last shot, or once you've scrolled into the write-up, → picks the first action.
         if (shot >= n - 1 || (scroller.current?.scrollTop ?? 0) > 0) {
-          select(github.current)
+          select(row()[0])
           return true
         }
         step(1)
         return true
       }
       if (action === 'left') {
-        if (active() === devpost.current) {
-          select(github.current)
-          return true
-        }
-        if (active() === github.current) {
-          toReading()
+        if (onActions()) {
+          const before = row()[rowAt() - 1]
+          if (before) select(before)
+          else toReading()
           return true
         }
         if (nextSelected() || shot <= 0) return true
@@ -116,8 +117,7 @@ function Detail({ slug }: { slug: string }) {
       }
       if (action === 'open') {
         if (nextSelected()) upNext.current?.click()
-        else if (active() === devpost.current) devpost.current?.click()
-        else github.current?.click()
+        else (row()[rowAt()] ?? row()[0])?.click()
       }
       return true
     }
@@ -196,9 +196,15 @@ function Detail({ slug }: { slug: string }) {
                 <li key={t}>{t}</li>
               ))}
             </ul>
-            <div className="detail-actions">
-              <a className="btn btn-primary" ref={github} href={d.github} target="_blank" rel="noreferrer" tabIndex={-1}>
-                <span className="face" aria-hidden="true">A</span>
+            <div className="detail-actions" ref={actions}>
+              {project.demo && (
+                <a className="btn btn-primary btn-demo" href={project.demo} target="_blank" rel="noreferrer" tabIndex={-1}>
+                  <span className="face" aria-hidden="true">A</span>
+                  {projects.tryDemo}
+                </a>
+              )}
+              <a className={`btn${project.demo ? '' : ' btn-primary'}`} href={d.github} target="_blank" rel="noreferrer" tabIndex={-1}>
+                {!project.demo && <span className="face" aria-hidden="true">A</span>}
                 {projectPage.github}
               </a>
               <a className="btn" ref={devpost} href={d.devpost} target="_blank" rel="noreferrer" tabIndex={-1}>
