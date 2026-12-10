@@ -219,7 +219,7 @@ export const projects = {
       tags: 'React · TypeScript · Express · PostgreSQL · Replit',
       slug: 'intuition',
       demo: 'https://intuition.gaidaamzar.com',
-      image: { src: '/assets/projects/intuition-1.webp', width: '230.8%', height: '100%' },
+      image: { src: '/assets/projects/intuition-card.webp', width: '100%', height: '100%' },
     },
     {
       name: 'PolterGuide',
