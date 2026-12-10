@@ -209,7 +209,7 @@ export const projects = {
       tags: 'Python · FastAPI · Next.js · TypeScript · TiDB Cloud · Gemini API · RAG',
       slug: 'etika',
       demo: 'https://etika.gaidaamzar.com',
-      image: { src: '/assets/project-etika.webp', width: '201.78%', height: '100%', left: '-50.89%' },
+      image: { src: '/assets/projects/etika-card.webp', width: '100%', height: '100%' },
     },
     {
       name: 'Intuition',
@@ -228,7 +228,7 @@ export const projects = {
         'Agentic AI desktop co-pilot that navigates any UI by voice, using screenshot-based spatial reasoning. Four agents run in parallel and stream steps over WebSockets, and PDF help docs become live onboarding flows.',
       tags: 'Electron · FastAPI · WebSockets · Gemini 1.5 Flash',
       slug: 'polterguide',
-      image: { src: '/assets/polterguide-dashboard.webp', width: '196.77%', height: '100%', left: '-35%' },
+      image: { src: '/assets/projects/polterguide-card.webp', width: '100%', height: '100%' },
     },
     {
       name: 'Lockout',
@@ -237,7 +237,7 @@ export const projects = {
       summary:
         'Social accountability app where friends start timed focus sessions, post before-and-after proof photos and build streaks. Gemini Vision scores disputed sessions, and votes feed a real-time leaderboard.',
       tags: 'React Native · Expo · TypeScript · Firebase · Gemini 2.0 Flash Vision',
-      image: { src: '/assets/lockout-session.webp', width: '100%', height: '135.34%' },
+      image: { src: '/assets/projects/lockout-card.webp', width: '100%', height: '100%' },
     },
     {
       name: 'Rhume',
@@ -246,7 +246,7 @@ export const projects = {
       summary:
         "An SAP Joule concept that uses wastewater flu data to move Shoppers Drug Mart medicine between regions before demand spikes. In a simulated 2023-24 flu season it cut empty-shelf days for children's fever and cold medicine by 76%.",
       tags: 'Next.js · TypeScript · Claude',
-      image: { src: '/assets/project-rhume.png', width: '197%', height: '100%', left: '-8.5%' },
+      image: { src: '/assets/projects/rhume-card.webp', width: '100%', height: '100%' },
     },
   ] as Project[],
 }
@@ -459,8 +459,7 @@ export const projectDetails: Record<string, ProjectDetail> = {
       'Four agents in parallel: Knowledge, Vision, Context and Completion',
       'Sub-100ms step streaming over WebSockets',
     ],
-    cover: '/assets/projects/polterguide-1.webp',
-    thumb: '/assets/projects/polterguide-cover.webp',
+    cover: '/assets/projects/polterguide-cover.webp',
     media: shots('polterguide', [
       'PolterGuide admin dashboard listing onboarding flows',
       'Creating a new flow by uploading a PDF',
